@@ -24,6 +24,9 @@ on:
       build:
         type: boolean
         default: true
+      redis:
+        type: boolean
+        default: false
     secrets:
       NPM_PUBLISH_TOKEN:
         required: true
@@ -78,6 +81,12 @@ jobs:
       - name: Build
         if: ${{ inputs.build }}
         run: npm run build
+
+      - name: Setup Redis
+        if: ${{ inputs.redis }}
+        uses: supercharge/redis-github-action@1.8.1
+        with:
+          redis-version: "7.0.2"
 
       - name: Test
         if: ${{ !inputs.bun }}
